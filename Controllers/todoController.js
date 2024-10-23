@@ -21,7 +21,7 @@ todoRouter.post("/todos", async (req, res) => {
     try {
         const data = req.body;
 
-        if (!data.titulo || typeof data.estaConcluido !== 'boolean') {
+        if (!data.titulo || typeof data.estaConcluido !== 'boolean' || !data.userId) {
             return res.status(400).json({ success: false, message: "Dados inválidos" });
         }
 
@@ -35,6 +35,11 @@ todoRouter.post("/todos", async (req, res) => {
 
 todoRouter.get("/todos", async (req, res) => {
     try {
+        const userId = req.query.userId;
+        if (!userId) {
+            return res.status(400).json({ success: false, message: "ID do usuario é obrigatório." });
+        }
+
         const todosSnapshot = await getDocs(collection(db, "todos"));
         const todosArray = [];
 
