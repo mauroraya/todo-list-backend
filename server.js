@@ -17,7 +17,6 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api", todoRouter);
-app.use("/api", authRouter);
 
 app.listen(PORT, () => {
     console.log(`Servidor iniciado na porta ${PORT}`);
